@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#455B49">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sakura & Sikka">
+  <meta name="description" content="Spend Mindfully. Save Happily. Grow Patiently.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Sakura &amp; Sikka</title>
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══════════════════════════════════════════════════
+       ONBOARDING SCREEN
+  ══════════════════════════════════════════════════════ -->
+  <div id="onboarding-screen" class="screen">
+    <div class="onboard-bg"></div>
+    <div class="sakura-deco top-left">🌸</div>
+    <div class="sakura-deco bottom-right">🌸</div>
+    <div class="onboard-content">
+      <div class="onboard-namaste">Namaste! こんにちは! 🌸</div>
+      <p class="onboard-tagline">
+        Welcome to your little space of mindful living.<br>
+        <em>Spend Mindfully. Save Happily. Grow Patiently.</em>
+      </p>
+      <div class="onboard-label">What should we call you?</div>
+      <input id="onboard-name" class="onboard-input" type="text" placeholder="Your name" maxlength="40" autocomplete="given-name">
+      <button id="onboard-continue" class="btn-primary">Begin my journey 🌸</button>
+      <p style="font-size:0.75rem;color:var(--sage);margin-top:20px;line-height:1.6">
+        Your data stays only on this device. No accounts, no servers, no tracking.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       PIN SCREEN
+  ══════════════════════════════════════════════════════ -->
+  <div id="pin-screen" class="screen">
+    <div class="pin-box">
+      <div style="font-size:3rem;margin-bottom:12px">🌸</div>
+      <div id="pin-title" class="pin-title">Welcome back</div>
+      <div id="pin-subtitle" class="pin-subtitle">Enter your PIN to continue</div>
+      <div class="pin-dots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad">
+        <button class="pin-btn" data-val="1">1</button>
+        <button class="pin-btn" data-val="2">2</button>
+        <button class="pin-btn" data-val="3">3</button>
+        <button class="pin-btn" data-val="4">4</button>
+        <button class="pin-btn" data-val="5">5</button>
+        <button class="pin-btn" data-val="6">6</button>
+        <button class="pin-btn" data-val="7">7</button>
+        <button class="pin-btn" data-val="8">8</button>
+        <button class="pin-btn" data-val="9">9</button>
+        <button class="pin-btn" data-val="" style="opacity:0;pointer-events:none"></button>
+        <button class="pin-btn" data-val="0">0</button>
+        <button class="pin-btn" data-val="del" style="font-size:1rem">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       MAIN APP
+  ══════════════════════════════════════════════════════ -->
+  <div id="main-screen" class="screen">
+    <div id="main-app">
+
+      <!-- ── PAGES ── -->
+      <!-- HOME -->
+      <div id="page-home" class="page">
+        <div class="home-greeting-block">
+          <div class="home-greeting-bg"></div>
+          <div class="home-date" id="home-date"></div>
+          <div class="home-greeting" id="home-greeting">Good morning! 🌸</div>
+          <div class="home-quote" id="home-quote"></div>
+          <div class="home-sakura-deco">🌸</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-card">
+            <div class="summary-label">Monthly Income</div>
+            <div class="summary-value green" id="home-income">₹0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Expenses</div>
+            <div class="summary-value red" id="home-expenses">₹0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Remaining</div>
+            <div class="summary-value" id="home-remaining">₹0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Actual Savings</div>
+            <div class="summary-value gold" id="home-savings">₹0</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 16px 0">
+          <div class="savings-bar-wrap" style="margin:0">
+            <div class="savings-bar-label">
+              <span id="home-savings-label-left">Savings progress</span>
+              <span id="home-savings-label-right">0%</span>
+            </div>
+            <div class="savings-bar-bg">
+              <div class="savings-bar-fill" id="home-savings-bar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:8px">
+          <span class="section-title">Today's Principles</span>
+          <span class="section-title" id="home-habit-count" style="font-size:0.82rem;color:var(--ink-light)">0/7 today</span>
+        </div>
+
+        <div style="padding:0 16px 4px">
+          <div class="philosophy-card">
+            <div class="philosophy-word" id="home-ph-word">KAKEIBO 家計簿</div>
+            <div class="philosophy-meaning" id="home-ph-meaning">Mindful Budgeting</div>
+            <div class="philosophy-text" id="home-ph-text">Record every expense with intention.</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">Recent Transactions</span>
+          <button class="section-link" onclick="navigateTo('money')">See all</button>
+        </div>
+        <div id="home-recent-txs" class="tx-list"></div>
+      </div>
+
+      <!-- MONEY -->
+      <div id="page-money" class="page">
+        <div class="page-header">
+          <div class="page-title">My Money</div>
+          <div class="page-subtitle">Kakeibo — mindful accounting</div>
+        </div>
+
+        <div class="month-selector">
+          <button class="month-btn" id="month-prev">‹</button>
+          <div class="month-label">November 2026</div>
+          <button class="month-btn" id="month-next">›</button>
+        </div>
+
+        <div class="money-tabs">
+          <button class="money-tab active" data-tab="overview">Overview</button>
+          <button class="money-tab" data-tab="transactions">Transactions</button>
+          <button class="money-tab" data-tab="budget">Budget</button>
+          <button class="money-tab" data-tab="reports">Reports</button>
+          <button class="money-tab" data-tab="goals">Goals</button>
+        </div>
+
+        <!-- Overview panel -->
+        <div class="money-panel active" data-panel="overview">
+          <div id="money-overview-content"></div>
+          <div style="padding:0 16px;margin-top:8px">
+            <button class="btn-secondary" id="open-finance-setup" style="width:100%">⚙️ Financial Settings</button>
+          </div>
+        </div>
+
+        <!-- Transactions panel -->
+        <div class="money-panel" data-panel="transactions">
+          <div class="search-bar">
+            <span>🔍</span>
+            <input id="tx-search" type="search" placeholder="Search transactions…">
+          </div>
+          <div id="transactions-list" class="tx-list"></div>
+        </div>
+
+        <!-- Budget panel -->
+        <div class="money-panel" data-panel="budget">
+          <div style="padding:12px 16px 0">
+            <button class="btn-secondary" id="open-budget-setup" style="width:100%">Set Category Budgets</button>
+          </div>
+          <div id="budget-list" style="margin-top:12px"></div>
+        </div>
+
+        <!-- Reports panel -->
+        <div class="money-panel" data-panel="reports">
+          <div class="report-chart">
+            <div id="reports-content" style="margin-top:14px"></div>
+          </div>
+        </div>
+
+        <!-- Goals panel -->
+        <div class="money-panel" data-panel="goals">
+          <div style="padding:12px 16px 0">
+            <button class="btn-primary" id="add-goal-btn">+ Add Goal</button>
+          </div>
+          <div id="goals-list" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <!-- HABITS -->
+      <div id="page-habits" class="page">
+        <div class="page-header">
+          <div class="page-title">My Seven Principles</div>
+          <div class="page-subtitle">Seven Japanese philosophies for mindful living</div>
+        </div>
+
+        <div class="habits-streak" id="streak-container"></div>
+
+        <div class="principles-grid" id="principles-list"></div>
+      </div>
+
+      <!-- MIND CHECK -->
+      <div id="page-mindcheck" class="page">
+        <div class="page-header">
+          <div class="page-title">Mind Check</div>
+          <div class="page-subtitle">A quiet moment for reflection</div>
+        </div>
+
+        <div class="mindcheck-container">
+          <div class="mindcheck-card">
+            <div class="mc-category" id="mc-category">Mood Check</div>
+            <div class="mc-question" id="mc-question">How are you feeling financially today?</div>
+            <div class="mc-options" id="mc-options"></div>
+          </div>
+
+          <div class="mc-response" id="mc-response">
+            <div class="mc-response-text" id="mc-response-text"></div>
+            <div class="mc-actions">
+              <button class="mc-btn" id="mc-next">Next question</button>
+              <button class="mc-btn" id="mc-save-journal">Save to journal</button>
+            </div>
+          </div>
+
+          <button class="mc-skip" id="mc-skip">Skip this question</button>
+        </div>
+      </div>
+
+      <!-- JOURNAL -->
+      <div id="page-journal" class="page">
+        <div class="page-header">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="page-title">My Journal</div>
+              <div class="page-subtitle">Your private space for reflection</div>
+            </div>
+            <button id="add-journal-btn" class="btn-primary" style="width:auto;padding:10px 18px">+ Write</button>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <span>🔍</span>
+          <input id="journal-search" type="search" placeholder="Search entries…">
+        </div>
+
+        <div id="journal-entries" class="journal-entries"></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="page-settings" class="page">
+        <div class="page-header">
+          <div class="page-title">Settings</div>
+        </div>
+
+        <div style="padding:0 16px;margin-bottom:16px">
+          <div class="philosophy-card" style="margin:0">
+            <div class="philosophy-word">🌸 Sakura &amp; Sikka</div>
+            <div class="philosophy-text">Spend Mindfully. Save Happily. Grow Patiently.</div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Personal</div>
+          <div class="settings-item" id="settings-name-btn">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">👤</div>
+              <div class="settings-item-label">Your Name</div>
+            </div>
+            <div class="settings-item-value" id="settings-name-val">—</div>
+          </div>
+          <div class="settings-item" id="settings-currency-btn">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">💱</div>
+              <div class="settings-item-label">Currency Symbol</div>
+            </div>
+            <div class="settings-item-value" id="settings-currency-val">₹</div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Finance</div>
+          <div class="settings-item" id="settings-income-btn">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">💰</div>
+              <div class="settings-item-label">Monthly Income</div>
+            </div>
+            <div class="settings-item-value" id="settings-income-val">₹0</div>
+          </div>
+          <div class="settings-item" id="settings-savings-btn">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">🌱</div>
+              <div class="settings-item-label">Savings Target</div>
+            </div>
+            <div class="settings-item-value" id="settings-savings-val">20%</div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Security</div>
+          <div class="settings-item" id="settings-pin-btn">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">🔒</div>
+              <div class="settings-item-label">PIN Lock</div>
+            </div>
+            <div class="settings-item-value" id="settings-pin-val">Off</div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Data</div>
+          <div class="settings-item" id="settings-export-btn">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">📦</div>
+              <div class="settings-item-label">Export Backup (JSON)</div>
+            </div>
+            <div class="settings-item-arrow">›</div>
+          </div>
+          <div class="settings-item" id="settings-import-btn">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">📥</div>
+              <div class="settings-item-label">Import Backup</div>
+            </div>
+            <div class="settings-item-arrow">›</div>
+          </div>
+          <div class="settings-item" id="settings-csv-btn">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">📊</div>
+              <div class="settings-item-label">Export Transactions (CSV)</div>
+            </div>
+            <div class="settings-item-arrow">›</div>
+          </div>
+          <div class="settings-item" id="settings-clear-btn" style="cursor:pointer">
+            <div class="settings-item-left">
+              <div class="settings-item-icon">🗑️</div>
+              <div class="settings-item-label" style="color:#b04040">Clear All Data</div>
+            </div>
+            <div class="settings-item-arrow">›</div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">About</div>
+          <div class="card" style="margin:0">
+            <div class="card-inner">
+              <div style="font-size:0.85rem;color:var(--ink-light);line-height:1.8">
+                <strong style="color:var(--forest)">Sakura &amp; Sikka</strong> stores all your data locally on this device using IndexedDB and localStorage. No data is ever sent to any server.<br><br>
+                Your data may be lost if you clear browser site data or uninstall your browser. <strong>Export a backup regularly.</strong><br><br>
+                Version 1.0 · Built with 🌸 and mindful intent.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-app -->
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav">
+      <button class="nav-item active" data-page="home">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-page="money">
+        <span class="nav-icon">💴</span>
+        <span>Money</span>
+      </button>
+      <button class="nav-item" data-page="habits">
+        <span class="nav-icon">🌱</span>
+        <span>Habits</span>
+      </button>
+      <button class="nav-item" data-page="mindcheck">
+        <span class="nav-icon">🧘</span>
+        <span>Mind</span>
+      </button>
+      <button class="nav-item" data-page="journal">
+        <span class="nav-icon">📖</span>
+        <span>Journal</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- FAB -->
+    <button id="fab" class="fab hidden" aria-label="Add transaction">+</button>
+
+  </div><!-- /main-screen -->
+
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════════════
+     TOAST
+══════════════════════════════════════════════════════ -->
+<div id="toast" class="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════════ -->
+
+<!-- Transaction Modal -->
+<div id="tx-modal" class="modal-backdrop">
+  <div class="modal-sheet" role="dialog" aria-modal="true">
+    <div class="modal-drag-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="modal-title" id="tx-modal-title">Add Transaction</div>
+      <button class="modal-close btn-secondary" style="padding:6px 14px;font-size:0.82rem">✕</button>
+    </div>
+
+    <div class="form-group">
+      <div class="toggle-group">
+        <button id="tx-type-income" class="toggle-btn income">+ Income</button>
+        <button id="tx-type-expense" class="toggle-btn active expense">− Expense</button>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group mb-0">
+        <label class="form-label">Amount</label>
+        <input id="tx-amount" class="form-input" type="number" placeholder="0.00" min="0" step="0.01">
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label">Date</label>
+        <input id="tx-date" class="form-input" type="date">
+      </div>
+    </div>
+
+    <div class="form-group mt-12">
+      <label class="form-label">Description</label>
+      <input id="tx-description" class="form-input" type="text" placeholder="What was this for?">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <div id="tx-categories" class="category-chips"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Payment Method</label>
+      <select id="tx-payment" class="form-select">
+        <option value="cash">Cash</option>
+        <option value="upi">UPI</option>
+        <option value="card">Card</option>
+        <option value="netbanking">Net Banking</option>
+        <option value="wallet">Wallet</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Notes (optional)</label>
+      <textarea id="tx-notes" class="form-textarea" placeholder="Any additional notes…"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button id="save-tx" class="btn-primary">Save</button>
+      <button id="delete-tx" class="btn-danger" style="display:none">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Journal Modal -->
+<div id="journal-modal" class="modal-backdrop">
+  <div class="modal-sheet" role="dialog" aria-modal="true">
+    <div class="modal-drag-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div class="modal-title" id="journal-modal-title">New Entry</div>
+      <button class="modal-close btn-secondary" style="padding:6px 14px;font-size:0.82rem">✕</button>
+    </div>
+
+    <div id="journal-prompt" style="font-size:0.82rem;color:var(--terracotta);font-style:italic;margin-bottom:14px;line-height:1.5"></div>
+
+    <div class="form-group">
+      <label class="form-label">Title</label>
+      <input id="journal-entry-title" class="form-input" type="text" placeholder="Give this entry a title…">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your thoughts</label>
+      <textarea id="journal-entry-content" class="form-textarea" placeholder="Write freely…" style="min-height:120px"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">How are you feeling?</label>
+      <div class="mood-row">
+        <button class="mood-btn" data-mood="😌"><span>😌</span><span>Calm</span></button>
+        <button class="mood-btn" data-mood="😊"><span>😊</span><span>Happy</span></button>
+        <button class="mood-btn" data-mood="😐"><span>😐</span><span>Neutral</span></button>
+        <button class="mood-btn" data-mood="😟"><span>😟</span><span>Anxious</span></button>
+        <button class="mood-btn" data-mood="💪"><span>💪</span><span>Motivated</span></button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tags (comma separated)</label>
+      <input id="journal-tags" class="form-input" type="text" placeholder="savings, reflection, goal…">
+    </div>
+
+    <div class="form-actions">
+      <button id="save-journal" class="btn-primary">Save Entry</button>
+      <button id="delete-journal" class="btn-danger hidden">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Principle Detail Modal -->
+<div id="principle-modal" class="modal-backdrop">
+  <div class="modal-sheet" role="dialog" aria-modal="true">
+    <div class="modal-drag-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+      <div>
+        <div class="modal-title" id="principle-modal-jp" style="margin-bottom:2px">KAKEIBO 家計簿</div>
+        <div style="font-size:0.82rem;color:var(--ink-light)" id="principle-modal-en">Mindful Budgeting</div>
+      </div>
+      <button class="modal-close btn-secondary" style="padding:6px 14px;font-size:0.82rem">✕</button>
+    </div>
+
+    <div style="font-size:0.9rem;color:var(--ink);line-height:1.7;margin-bottom:16px" id="principle-modal-desc"></div>
+
+    <div class="card" style="margin:0 0 16px">
+      <div class="card-inner">
+        <div style="font-size:0.72rem;color:var(--terracotta);margin-bottom:4px">Today's Action</div>
+        <div style="font-size:0.88rem;color:var(--ink);line-height:1.6" id="principle-modal-action"></div>
+      </div>
+    </div>
+
+    <div class="principle-reflection">
+      <div class="principle-reflection-label" id="principle-modal-reflection">Reflection question</div>
+      <textarea class="reflection-answer" id="principle-reflection-answer" placeholder="Write your reflection…"></textarea>
+      <button id="principle-modal-save" class="btn-secondary" style="margin-top:10px;width:100%">Save Reflection</button>
+    </div>
+
+    <button id="principle-modal-check" class="btn-primary" style="margin-top:14px">Mark as done today</button>
+  </div>
+</div>
+
+<!-- Budget Modal -->
+<div id="budget-modal" class="modal-backdrop">
+  <div class="modal-sheet" role="dialog" aria-modal="true">
+    <div class="modal-drag-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div class="modal-title">Monthly Budgets</div>
+      <button class="modal-close btn-secondary" style="padding:6px 14px;font-size:0.82rem">✕</button>
+    </div>
+    <div style="font-size:0.82rem;color:var(--ink-light);margin-bottom:16px">Set spending limits by category. Leave blank to skip.</div>
+    <div id="budget-inputs"></div>
+    <button id="save-budgets" class="btn-primary" style="margin-top:8px">Save Budgets</button>
+  </div>
+</div>
+
+<!-- Goal Modal -->
+<div id="goal-modal" class="modal-backdrop">
+  <div class="modal-sheet" role="dialog" aria-modal="true">
+    <div class="modal-drag-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div class="modal-title" id="goal-modal-title">New Goal</div>
+      <button class="modal-close btn-secondary" style="padding:6px 14px;font-size:0.82rem">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Goal name</label>
+      <input id="goal-name" class="form-input" type="text" placeholder="e.g. Emergency Fund">
+    </div>
+    <div class="form-row">
+      <div class="form-group mb-0">
+        <label class="form-label">Target amount</label>
+        <input id="goal-target" class="form-input" type="number" placeholder="50000" min="0">
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label">Saved so far</label>
+        <input id="goal-current" class="form-input" type="number" placeholder="0" min="0">
+      </div>
+    </div>
+    <div class="form-group mt-12">
+      <label class="form-label">Target date (optional)</label>
+      <input id="goal-target-date" class="form-input" type="date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <textarea id="goal-notes" class="form-textarea" placeholder="Why does this goal matter?"></textarea>
+    </div>
+    <button id="save-goal" class="btn-primary">Save Goal</button>
+  </div>
+</div>
+
+<!-- Finance Setup Modal -->
+<div id="finance-setup-modal" class="modal-backdrop">
+  <div class="modal-sheet" role="dialog" aria-modal="true">
+    <div class="modal-drag-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div class="modal-title">Financial Setup</div>
+      <button class="modal-close btn-secondary" style="padding:6px 14px;font-size:0.82rem">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Monthly salary / income</label>
+      <input id="setup-income" class="form-input" type="number" placeholder="e.g. 32000" min="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Additional income (optional)</label>
+      <input id="setup-extra" class="form-input" type="number" placeholder="Freelance, rent, etc." min="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Savings target (%)</label>
+      <input id="setup-savings-pct" class="form-input" type="number" placeholder="20" min="0" max="100">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Currency symbol</label>
+      <input id="setup-currency" class="form-input" type="text" placeholder="₹" maxlength="4">
+    </div>
+    <button id="save-finance-setup" class="btn-primary">Save Settings</button>
+  </div>
+</div>
+
+<!-- PIN Setup Modal (for settings) -->
+<div id="pin-modal" class="modal-backdrop">
+  <div class="modal-sheet" role="dialog" aria-modal="true">
+    <div class="modal-drag-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div class="modal-title">PIN Lock</div>
+      <button class="modal-close btn-secondary" style="padding:6px 14px;font-size:0.82rem">✕</button>
+    </div>
+    <div style="text-align:center;padding-bottom:8px">
+      <div id="pm-pin-title" class="pin-title" style="color:var(--forest)">Set your PIN</div>
+      <div id="pm-pin-subtitle" class="pin-subtitle" style="color:var(--ink-light)">Choose a 4-digit PIN</div>
+      <div class="pin-dots" id="pm-pin-dots" style="margin:20px auto">
+        <div class="pin-dot"></div><div class="pin-dot"></div>
+        <div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad" style="max-width:220px;margin:0 auto">
+        <button class="pin-btn" data-val="1" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">1</button>
+        <button class="pin-btn" data-val="2" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">2</button>
+        <button class="pin-btn" data-val="3" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">3</button>
+        <button class="pin-btn" data-val="4" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">4</button>
+        <button class="pin-btn" data-val="5" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">5</button>
+        <button class="pin-btn" data-val="6" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">6</button>
+        <button class="pin-btn" data-val="7" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">7</button>
+        <button class="pin-btn" data-val="8" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">8</button>
+        <button class="pin-btn" data-val="9" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">9</button>
+        <button class="pin-btn" data-val="" style="opacity:0;pointer-events:none"></button>
+        <button class="pin-btn" data-val="0" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice)">0</button>
+        <button class="pin-btn" data-val="del" style="background:var(--rice);color:var(--ink);border:1px solid var(--rice);font-size:1rem">⌫</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
